@@ -30,3 +30,5 @@ Service side: sabre-booking `tests/test_review_fix_chat_signin_email_2026_11_09.
 ## Remaining limits
 
 - The Claude directory may hold a new version for manual review (policy notice on earlier versions, see 2026-11-05 records).
+
+2026-11-29: no release receipt was written here at the time. Later records in this repository state what happened to 1.1.19: on 2026-11-10 the Claude directory held 1.1.20 "like 1.1.15–1.1.19" and still served 1.1.14 ([2026-11-10-trip-list-scope-1-1-20](2026-11-10-trip-list-scope-1-1-20.md), its directory line of 2026-11-10; [2026-11-11-directory-hold-wording-1-1-21](2026-11-11-directory-hold-wording-1-1-21.md)); its wording went to ChatGPT in package 1.1.20, published 2026-11-10 ([2026-11-10-chatgpt-package-1-1-20](2026-11-10-chatgpt-package-1-1-20.md)); on 2026-11-23 the directory's live version was still 1.1.14 ([2026-11-23-other-sources-1-1-22](2026-11-23-other-sources-1-1-22.md)).

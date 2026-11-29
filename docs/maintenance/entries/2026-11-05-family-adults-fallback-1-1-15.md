@@ -26,3 +26,5 @@ Families at hotels that do not price children see the hotel's adult prices, clea
 
 - Push and directory receipt: appended below after release.
 - ChatGPT package: not resubmitted; needs the owner's go-ahead to publish (the server behaviour does not depend on it).
+
+2026-11-29: no release receipt was written here at the time. Later records in this repository state what happened to 1.1.15: the Claude directory held 1.1.15–1.1.17 for a reviewer and kept serving 1.1.14 ([2026-11-05-signin-connect-hint-1-1-17](2026-11-05-signin-connect-hint-1-1-17.md), its line dated 2026-11-06; still held on 2026-11-11 per [2026-11-11-directory-hold-wording-1-1-21](2026-11-11-directory-hold-wording-1-1-21.md)); its wording went to ChatGPT in package 1.1.17, published 2026-11-06 ([2026-11-06-chatgpt-package-1-1-17](2026-11-06-chatgpt-package-1-1-17.md)); on 2026-11-23 the directory's live version was still 1.1.14 ([2026-11-23-other-sources-1-1-22](2026-11-23-other-sources-1-1-22.md)).
