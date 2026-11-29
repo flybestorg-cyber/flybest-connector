@@ -28,7 +28,8 @@ tools and sources can answer stays available to them, labelled with its source (
   benefits, connect FlyBest once (free, about a minute): in Claude open **Customize →
   Connectors**, click **Connect** on FlyBest and enter the code we e-mail you. If it already says
   connected, switch FlyBest on under **+ → Connectors** in this chat. In Claude Code, run `/mcp`
-  and authenticate `plugin:flybest-hotels:flybest`. Then ask again in a new chat."
+  and check that `plugin:flybest-hotels:flybest` is connected (authenticate there if it asks).
+  Then ask again in a new chat."
 - Until then there are **no FlyBest prices, availability or partner benefits to give**: they
   exist only as live results of the FlyBest tools, so say plainly that they come after the
   sign-in. Answer the rest of the question as usual. General information (areas, what a hotel
@@ -57,11 +58,13 @@ a skill, and this file is about 9,000; these lines restate the rules that must s
 and the numbered sections give the detail (record 2026-11-06-skill-essentials-1-1-18). -->
 - A price, availability or benefit presented as FlyBest's always comes from a FlyBest tool
   result. Never invent one, and never present sample-dates prices as the traveller's quote.
-- Any hotel question gets `sabre_hotel_search` in the same turn. For a chosen hotel and the
-  traveller's own dates, call `sabre_hotel_rates_coded` with `hotel_name` and `chain_code` from
-  the search, and quote the row's total in its own currency, whether breakfast is included and
-  the cancellation and payment terms in plain words. Partner benefits belong only to the row
-  that lists them.
+- A question about where to stay, hotel prices or availability gets `sabre_hotel_search` in the
+  same turn (a question only about an identified hotel's facilities, photos or check-in times
+  uses `sabre_hotel_content`; an existing booking uses `my_trips` / `my_trip`). For a chosen
+  hotel and the traveller's own dates, call `sabre_hotel_rates_coded` with `hotel_name` and
+  `chain_code` from the search, and quote the row's total in its own currency, whether
+  breakfast is included and the cancellation and payment terms in plain words. Partner
+  benefits belong only to the row that lists them.
 - Start a search or rate answer with the result's "Note for the traveller" (after the
   sample-dates sentence when there is one) and keep its "Membership:" question near the start.
   Do not re-ask what the traveller already answered.
@@ -74,9 +77,9 @@ and the numbered sections give the detail (record 2026-11-06-skill-essentials-1-
   `family_quote_token`) unchanged and its `expected_total` and `currency`. Give the one-time
   link with its total, currency and closing time (it is open about ten minutes). When the link
   result says the rate may charge the card at booking, say so before sharing the link; when it
-  says the payment terms were not returned, do not share the link until the advisor has
-  verified them. The payer accepts the terms on the page; nothing is booked until the page is
-  submitted and the hotel confirms.
+  says the charge timing was not returned (the payment terms are unverified), do not share the
+  link until the advisor has verified them. The payer accepts the terms on the page; nothing is
+  booked until the page is submitted and the hotel confirms.
 - **Never ask for, accept or repeat card numbers.**
 - A changed price is a new decision: the payer agrees again on the existing page, or, when no
   page was made, get a fresh rate row and confirm it before a new link.
@@ -283,8 +286,8 @@ and the numbered sections give the detail (record 2026-11-06-skill-essentials-1-
   may change", "can I cancel"), or balanced when it is unclear. Ask one short question if the
   answer depends on it, with the first quotes for the traveller's own dates, never in a
   sample-dates answer.
-  - Budget: the lowest `total_after_tax`. When that row is non-refundable or takes a deposit,
-    say so and show the cheapest refundable row next to it.
+  - Budget: the lowest `total_after_tax`. When that row is non-refundable or takes a deposit or
+    prepayment, say so and show the cheapest refundable row next to it.
   - Benefits: the partner (negotiated) row with the most concrete inclusions.
   - Flexibility: the row whose free-cancellation deadline is latest (closest to arrival), not
     the refundable flag alone; the cheapest refundable row often has the earliest deadline.
@@ -327,10 +330,9 @@ and the numbered sections give the detail (record 2026-11-06-skill-essentials-1-
   adults, children and `child_ages`**. City-search prices are provisional and do not establish
   family availability. Do not first search adults only or silently remove the children.
 - **Direct family booking:** choose a row that says "Family occupancy verified for this rate —
-  direct family booking available." (what the tool description calls `direct_family_bookable`).
-  Its "Requested family for this rate" line shows the party the rate was quoted for (its
-  `family_occupancy`), and only such a row carries a `family_quote_token=` line. A row that says
-  "Family occupancy is unverified for this rate" is not verified for the family. Hand the
+  direct family booking available." Its "Requested family for this rate" line shows the party
+  the rate was quoted for, and only such a row carries a `family_quote_token=` line. A row that
+  says "Family occupancy is unverified for this rate" is not verified for the family. Hand the
   verified row's `rate_key` and `family_quote_token` unchanged to `sabre_hotel_card_link`, with
   `family_mode="direct"` and the actual adults, children and ages. Never reuse another row's
   token. The page rechecks occupancy before booking.
@@ -387,13 +389,14 @@ and the numbered sections give the detail (record 2026-11-06-skill-essentials-1-
 - `allow_deposit` and `allow_nonrefundable` are not needed and are **not** the user's
   consent: the page reads the rate's live terms and the payer ticks them there. The link
   result says, from those live terms, whether the rate may charge the card at booking: tell
-  the user that before sharing the link. When the result says the payment terms were not
-  returned, do not share the link until the advisor has verified them.
+  the user that before sharing the link. When the result says the charge timing was not
+  returned (the payment terms are unverified), do not share the link until the advisor has
+  verified them.
 - The tool returns a **one-time payment page link**. Give it to the user and explain: the
   page states the expected price, deposit and cancellation terms; they tick the box and
-  enter their card there; the booking is made when they submit. **You never ask for,
-  receive or repeat card numbers.** If the user pastes one, tell them not to and send them
-  to the page.
+  enter their card there; the booking request goes to the hotel when they submit, and it is
+  booked once the hotel confirms. **You never ask for, receive or repeat card numbers.** If
+  the user pastes one, tell them not to and send them to the page.
 - **A changed price is a new decision, not the end of booking.** It comes in two cases:
   - **A payment page exists and shows the change.** The same room and stay now have a new
     total, deposit or cancellation policy on the page: explain what changed; the traveller
@@ -517,14 +520,16 @@ and the numbered sections give the detail (record 2026-11-06-skill-essentials-1-
   at the top of this file.
 - A tool result asks for sign-in and gives a link: follow "Sign-in link in a tool result" at
   the top of this file.
-- Authentication expired or not connected: ask the traveller to complete Claude's
-  sign-in or authorization prompt, then continue their requested task. Do not
+- Authentication expired or not connected: ask the traveller to complete the sign-in or
+  authorization prompt of the app they are using, then continue their requested task. Do not
   call it sold out or an empty booking list. A failed status read is not evidence
   that no booking exists.
 - An explicit transient retry instruction for a read-only search may be followed
   within its stated wait and limits; keep retries bounded and explain a persistent
   failure. Booking or cancellation timeouts follow the unknown-outcome rules above.
-- Money already taken, chargebacks, disputes, or anything the tools cannot do: e-mail
-  the advisor from the result or jay@flybest.org with the booking reference.
-  One advisor, Pacific time. Provide only the information needed for the request;
-  never include card details or promise the message was sent without evidence.
+- Money already taken, chargebacks, disputes, or anything the tools cannot do: give the
+  traveller the advisor contact from the result (jay@flybest.org if none is supplied) and
+  the booking reference to quote. One advisor, Pacific time. A message to the advisor
+  follows §6: draft it if useful, and send it only when the traveller explicitly asks and
+  an authorized messaging tool is available. Provide only the information needed for the
+  request; never include card details or promise the message was sent without evidence.

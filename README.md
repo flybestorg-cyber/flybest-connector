@@ -146,9 +146,10 @@ No member discount is guaranteed. Joining Hilton Honors, World of Hyatt, IHG One
 Marriott Bonvoy is free.
 
 Plus: a licensed agency behind every booking (Coastline Travel Advisors), the booking is
-in your name with the hotel, and you can see and cancel it from the assistant under the
-same sign-in (a chat signed in with a one-time link lists only the bookings made in that chat;
-jay@flybest.org can check any other).
+in your name with the hotel, and you can see it and ask to cancel it from the assistant under
+the same sign-in (a chat signed in with a one-time link lists only the bookings made in that
+chat; jay@flybest.org can check any other). A cancellation whose fee the tool cannot verify
+goes to the advisor.
 
 ## Connect
 
@@ -196,12 +197,13 @@ is supported). Point it at the URL above.
   all four guests and the children's ages. A rate verified for that family
   can be booked directly through a secure payment page, including deposit or non-refundable
   rates after you accept their terms. If the hotel cannot verify the children, you see its
-  prices for the two adults, marked as excluding the children, and Jay arranges the family stay;
+  prices for the two adults, marked as excluding the children, and the assistant gives you
+  Jay's contact to arrange the family stay (nothing is sent on your behalf unless you ask);
   an adults-first booking is available only if you explicitly choose it, with free cancellation,
   no deposit or prepayment, and the children still pending hotel confirmation.
 - "I'm a World of Hyatt member — show me the member rates at the Park Hyatt Tokyo too."
 - "Book the flexible rate under my name — here's my e-mail."
-  → you get a one-time payment link; the booking is made when you submit it.
+  → you get a one-time payment link; you submit it and the hotel confirms the booking.
 - "Show my bookings." / "Cancel my Kyoto booking."
 
 ## Install in Claude Code
@@ -252,7 +254,8 @@ claude mcp add --transport http flybest https://ai.flybest.org/mcp
 ```
 
 This connects the server's tools and its own booking rules, without the
-`flybest-hotels` skill. Use `/mcp`, pick `flybest`, and sign in as above.
+`flybest-hotels` skill. The first hotel lookup gives a sign-in link, as above; if `/mcp`
+shows `flybest` waiting for authentication, sign in there.
 
 The [Claude directory entry](https://claude.ai/customize/plugins/id/4c82105c-3ebc-4a9b-b2c4-9916f9566836%40anthropic-plugin-directory)
 bundles these tools and the Skill for Claude web and desktop.
@@ -295,8 +298,9 @@ payment page and the booking confirmation yourself.
    system (Sabre) to make the booking. FlyBest keeps the last four digits, the terms you
    ticked and when you ticked them. Card details are never part of what the assistant
    sends or receives, so never type them in the chat. The page is open for about ten
-   minutes and the assistant gives you the closing time; if it closes before you pay,
-   nothing is booked or charged, and the assistant can make a new one.
+   minutes and the assistant gives you the closing time; if it closes before you submit it,
+   nothing is booked or charged, and the assistant can make a new one. If you did submit it,
+   ask the assistant to check your bookings before asking for a new page.
 3. The hotel confirms; you get a confirmation number in the chat and the agency gets
    a copy of the booking. If the same stay's price or terms change before booking,
    the payment page can show the updated terms and ask you to agree again before
@@ -339,8 +343,8 @@ Travel Advisors, a licensed host travel agency and Virtuoso member (California S
 CST 2040360-40, ARC 05582905; 12373 Lewis St., Ste. 201, Garden Grove, CA). FlyBest operates this
 connector and is responsible for its signup and booking data; hotel bookings are placed through
 Coastline's reservation system on its accreditation. The connector is free to use; you pay only
-the hotel. FlyBest is paid by commission from the hotel; you do not pay more for booking
-through it. Contact: jay@flybest.org. More about Jay: https://flybest.org/en/about/
+the hotel. FlyBest is paid by commission from the hotel; you pay the hotel's own rate and no
+booking fee. Contact: jay@flybest.org. More about Jay: https://flybest.org/en/about/
 (中文：https://flybest.org/about/).
 
 This repository holds the public documentation and the assistant skill. The connector's
