@@ -154,11 +154,10 @@ jay@flybest.org can check any other).
 
 ### Claude (claude.ai / Claude Desktop)
 1. In Claude, open **Customize → Plugins** and search for FlyBest (direct page, sign-in required: [FlyBest plugin](https://claude.ai/customize/plugins/id/4c82105c-3ebc-4a9b-b2c4-9916f9566836%40anthropic-plugin-directory)).
-2. Add the plugin, then make sure its FlyBest connector is connected: in
-   **Customize → Connectors**, click **Connect** on FlyBest if it is not connected yet
-   (the plugin page lists it under **Contents → Connectors**). Until it is connected, the
-   `/flybest-hotels` Skill loads but the hotel tools are missing from the chat.
-3. Complete the e-mail-code sign-in on the page that opens. The Skill and MCP connection
+2. Add the plugin and ask for hotel rates. If the `/flybest-hotels` Skill loads but the hotel
+   tools are missing, open **Customize → Connectors** and click **Connect** on FlyBest.
+   If already connected, switch FlyBest on under **+ → Connectors** in this chat.
+3. When prompted, complete the e-mail-code sign-in. The Skill and MCP connection
    are included; no separate server installation or manual URL entry is needed.
 
 For a tools-only connection:
@@ -229,12 +228,13 @@ Or inside a Claude Code session:
 /plugin install flybest-hotels@flybest
 ```
 
-On first use, the FlyBest tools are available right away. The first hotel lookup answers with a
-one-time sign-in link: open it, enter your e-mail and the 6-digit code, then ask again in the same
-chat. Each new chat signs in the same way. With Claude Code signed in to your Claude account (not an
-API key), connecting FlyBest once in Claude (Customize → Connectors → FlyBest → Connect, same e-mail)
-signs in every chat. The same sign-in link works in Codex when `https://ai.flybest.org/mcp` is added as
-an MCP server; there each chat signs in with its link.
+Ask for rates as soon as the tools appear. Supported clients offer a limited number of free
+searches before sign-in. In-chat payment pages, checkout and trips require sign-in, as do
+further searches once the free allowance runs out. When FlyBest returns a one-time sign-in
+link, open it, enter your e-mail and the 6-digit code, then continue in the same chat.
+With a Claude account, connecting FlyBest once in Claude (Customize → Connectors → FlyBest →
+Connect, same e-mail) signs in every chat. In Claude Code with an API key and in Codex with
+`https://ai.flybest.org/mcp` added as an MCP server, each chat uses its own sign-in link.
 
 **Validation and updates:** `claude plugin validate` checks the package; it does
 not install it or complete your hotel-tool authorization. The Claude manifest

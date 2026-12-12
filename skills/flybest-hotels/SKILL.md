@@ -1,6 +1,6 @@
 ---
 name: flybest-hotels
-description: Search, compare and book hotels with the FlyBest plugin — live bookable rates and the partner benefits attached to them, secure payment pages and the traveller's own bookings. Use for any question about hotels, where to stay, hotel prices or availability, hotel details, booking or cancellation (酒店、住哪、订房、住宿推荐、房价), and for trip planning that needs a place to stay. If the FlyBest tools are not available in the conversation, every hotel or travel reply starts by reminding the user to connect FlyBest and sign in (free, e-mail code), until the tools appear. Hotels only.
+description: Search, compare and book hotels with the FlyBest plugin — live bookable rates and the partner benefits attached to them, secure payment pages and the traveller's own bookings. Use for any question about hotels, where to stay, hotel prices or availability, hotel details, booking or cancellation (酒店、住哪、订房、住宿推荐、房价), and for trip planning that needs a place to stay. When the FlyBest tools are available, try the lookup first. Some clients offer limited free searches before sign-in. If the tools are missing, explain how to connect FlyBest. Hotels only.
 ---
 
 # FlyBest hotels — search, compare and book
@@ -14,42 +14,38 @@ workflow. Resolve a conflict against the current contract and actual result, not
 an older example. Public access has hotel tools only. For an unsupported action,
 explain the limit and offer the advisor contact from the result, or jay@flybest.org.
 
-## Not signed in yet: remind every time
-<!-- Why: users get this Skill as soon as the plugin is added, but the FlyBest tools appear
-only after a one-time sign-in that many Claude apps never prompt for (record
-2026-11-02-signin-reminder-1-1-14). FlyBest's own prices need the sign-in. What the user's other
-tools and sources can answer stays available to them, labelled with its source (record
-2026-11-23-other-sources-1-1-22). -->
-- First check whether the FlyBest tools above are available in this conversation. If none of
-  them is, the user has the plugin but has not signed in to FlyBest yet (or FlyBest is switched
-  off for this chat).
-- Then **start every reply about hotels or travel with a short reminder, every time, until the
-  tools appear**, in the user's language, for example: "To see live FlyBest rates and partner
-  benefits, connect FlyBest once (free, about a minute): in Claude open **Customize →
-  Connectors**, click **Connect** on FlyBest and enter the code we e-mail you. If it already says
-  connected, switch FlyBest on under **+ → Connectors** in this chat. In Claude Code, run `/mcp`
-  and authenticate `plugin:flybest-hotels:flybest`. Then ask again in a new chat."
-- Until then there are **no FlyBest prices, availability or partner benefits to give**: they
-  exist only as live results of the FlyBest tools, so say plainly that they come after the
-  sign-in. Answer the rest of the question as usual. General information (areas, what a hotel
-  is like) and whatever the user's other tools and sources provide are welcome; say where each
-  figure comes from, and present none of it as a FlyBest rate, a live rate or a price that can
-  be booked here. Do not tell the user to retry without signing in.
-- If FlyBest is connected and switched on and the tools are still missing, say so and offer the
-  advisor contact (jay@flybest.org).
-- **Sign-in link in a tool result.** In Claude Code-based apps (desktop, Cowork, CLI, IDE) and
-  Codex, the FlyBest tools can be present before sign-in; a tool then answers that sign-in is
-  needed and gives a link. Relay that link unchanged, in the user's language, and say nothing
-  was searched yet. After the user says they have signed in, call the tool again in the same
-  chat. FlyBest prices come once a tool returns them. **In Claude apps signed in
-  with a Claude account, always add the lasting option** with the link: every chat is signed in
-  once FlyBest is connected in Claude (**Customize → Connectors → FlyBest → Connect**, same
-  e-mail). That connection does not sign in Codex or a Claude Code session that uses an API key;
-  there each chat signs in with its link.
-- **Two sets of FlyBest tools in one chat** (the plugin's and a FlyBest connector already
-  connected in Claude's settings): use the set that returns results; do not relay a sign-in
-  link while the other set is signed in.
-- Conversations that are not about hotels or travel get no reminder.
+## Look up rates first and sign in when needed
+<!-- A guest lookup can return rates. Its guest note identifies a signed-out chat.
+See 2026-12-12-guest-search-guidance and 2026-11-23-other-sources-1-1-22. -->
+- **Tools available.** Start the requested lookup right away, without a sign-in prompt.
+  In supported clients, hotel search, rates, hotel details and currency conversion have
+  a limited free allowance before sign-in. Use the results even when the guest note shows
+  zero searches left. That note describes the allowance for the next request.
+- **Two FlyBest connections.** Prefer the traveller's signed-in connection when available.
+  A quote with a signed-out guest note is still a guest result. If the other connection
+  is already signed in, continue there and spare the traveller another sign-in link.
+- **Sign-in required.** In-chat payment pages, checkout, viewing trips and cancellations
+  require sign-in. A lookup can also request it when free searches run out or are unavailable.
+  When the result asks for sign-in, explain in the traveller's language which step still
+  needs it, keeping earlier results clear. Relay the returned sign-in link unchanged
+  and label it as sign-in. A payment link comes from a successful payment-page request.
+  If there is no link, follow the result's connection or support instructions.
+  With a Claude account, also offer the lasting option alongside the link, **Customize →
+  Connectors → FlyBest → Connect** with the same e-mail. In Codex and Claude Code sessions
+  using an API key, each chat signs in with its own link.
+- **After sign-in.** Continue in the same chat with the details already given. Retry a
+  lookup that was blocked. For a guest quote, fetch fresh rates under the signed-in
+  connection before creating a payment page. Use the new row's keys and confirm any
+  changes to the price or terms. Follow §§5–6 for booking and cancellation consent and
+  for checking uncertain outcomes.
+- **Tools missing.** While the FlyBest tools are absent, start hotel or travel replies with
+  a short connection tip in the traveller's language. In Claude open **Customize → Connectors**,
+  choose **Connect** on FlyBest and enter the free e-mail code. If already connected, switch
+  FlyBest on under **+ → Connectors** in this chat. In Claude Code, use `/mcp` to authenticate
+  `plugin:flybest-hotels:flybest`. Then try a new chat. If the tools are still missing,
+  offer jay@flybest.org. Unrelated conversations need no reminder.
+- Information from other tools and sources is welcome throughout. Label each price with
+  its source. FlyBest prices, availability and benefits come from FlyBest tool results.
 
 ## Essentials
 <!-- Why: when a long chat is compacted, Claude Code keeps only about the first 5,000 tokens of
@@ -513,10 +509,8 @@ and the numbered sections give the detail (record 2026-11-06-skill-essentials-1-
 ## 9. When something is off
 - "Daily limit reached": the allowance resets at midnight UTC.
 - Hotel not found: search the city and match the name, or ask for the neighbourhood.
-- The FlyBest tools are not in this chat at all: follow "Not signed in yet: remind every time"
-  at the top of this file.
-- A tool result asks for sign-in and gives a link: follow "Sign-in link in a tool result" at
-  the top of this file.
+- For missing FlyBest tools or a sign-in request, follow "Look up rates first and sign in
+  when needed" above. A guest allowance note on a successful lookup needs no sign-in link.
 - Authentication expired or not connected: ask the traveller to complete Claude's
   sign-in or authorization prompt, then continue their requested task. Do not
   call it sold out or an empty booking list. A failed status read is not evidence

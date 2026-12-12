@@ -83,3 +83,7 @@
 - [README: names who runs FlyBest (Jay Yan, Virtuoso advisor; Coastline Travel Advisors with its registration numbers) and links the About page; documentation only, version stays 1.1.21](entries/2026-11-18-readme-who-runs-it.md)
 - [Maintainer rules renamed to MAINTAINING.md and `.claude/CLAUDE.md` removed: the Claude directory now refuses files with those names from an organization that is not Verified; documentation only, version stays 1.1.21](entries/2026-11-23-directory-allowed-files.md)
 - [Skill 1.1.22: six sentences that restricted the assistant's other tools and sources are reworded (the Claude directory refused `fcf4e3b` for them); before sign-in the assistant may answer from other sources with their origin stated, and FlyBest's own prices still come only from its tools after sign-in](entries/2026-11-23-other-sources-1-1-22.md)
+
+## 2026-12-12 洛杉矶
+
+- [技能与连接说明草稿。有工具先查价，访客额度用完、对话内付款和行程操作按需登录。版本未变，未发布](entries/2026-12-12-guest-search-guidance.md)
