@@ -31,6 +31,7 @@
 ## 版本与发布状态
 - 分支 `release/1.1.23-discovery-20261214`（工作树 `/home/jay/projects/flybest-connector-wt-1123`），仅本地提交，未推送、未在门户 Validate、未发布。
 - 推送到 main 会触发目录重新扫描（可能再被扣留），要 Jay 同意后再做；做之前先在门户对这个分支跑 Validate。
+- 2026-12-15 更新：Jay 同意「先在门户里 Validate，再推」。分支推到 GitHub（不是 main）后，门户 Submit new → Plugin bundle → Validate（只点 Validate，没点 Next）：`release/1.1.23-discovery-20261214 @ 10b252f`，7 项检查全部通过，结果栏写有 4 条警告。四条警告都是 plugin.json 里只给目录读的字段（documentationUrl、privacyPolicyUrl、supportUrl、termsOfServiceUrl），页面每条都写「No action needed」。另有三条提示：图标没放在 .claude-plugin 下（门户里图标另行处理，见上一节）、图标图片没被当代码读、这个仓库已在提交列表里。访问检查那一行说 GitHub 没及时回答，属于临时情况。随后把本记录和这条回执一起推到 main；目录正式检查的结果另行回填。
 
 ## 剩余边界与后续事项
 - 门户里的图标过期、插件与独立连接器配对，要 Jay 在门户里操作或同意后再操作。
