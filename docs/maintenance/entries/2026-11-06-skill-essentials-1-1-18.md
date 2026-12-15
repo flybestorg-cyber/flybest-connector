@@ -31,3 +31,5 @@ No tool, parameter or booking behaviour changes. In long Claude Code conversatio
 ## Release status
 
 - Pushed to the tracked branch on the owner's instruction (2026-11-06: "不要hold back了，直接改") although the directory still holds 1.1.15–1.1.17 for review; receipt appended after release.
+
+2026-11-29: no release receipt was written here at the time. Later records in this repository state what happened to 1.1.18: on 2026-11-10 the Claude directory held 1.1.20 "like 1.1.15–1.1.19" and still served 1.1.14 ([2026-11-10-trip-list-scope-1-1-20](2026-11-10-trip-list-scope-1-1-20.md), its directory line of 2026-11-10; [2026-11-11-directory-hold-wording-1-1-21](2026-11-11-directory-hold-wording-1-1-21.md)); the Essentials section went to ChatGPT in package 1.1.20, published 2026-11-10 ([2026-11-10-chatgpt-package-1-1-20](2026-11-10-chatgpt-package-1-1-20.md)); on 2026-11-23 the directory's live version was still 1.1.14 ([2026-11-23-other-sources-1-1-22](2026-11-23-other-sources-1-1-22.md)).

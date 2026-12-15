@@ -13,7 +13,7 @@
 
 ## Change and reason
 
-- **E-mail.** Optional. Without one, the service fills in the address the traveller signed up with, and the payer confirms or changes it on the page. The assistant passes `email` only when the traveller gives one for the confirmation.
+- **E-mail.** Optional. Without one, the service fills in the address the traveller signed up with, and the payer confirms or changes it on the page. The assistant sets `email` only when the traveller gives one for the confirmation.
 - **Two cases.** (1) A page exists and shows a changed total, deposit or cancellation penalty for the same room and stay: the traveller agrees again on that page. (2) No page was created: nothing is held; the assistant explains the change the result lists, gets a fresh rate row, confirms it with the traveller and creates the page from that row. `PRICE_CHECK_UNAVAILABLE` alone may be retried with the same row after a short wait. A different room, date or currency still needs a newly selected quote.
 - **Window.** The page is open for about ten minutes and the tool result now gives the closing time. Create the page when the traveller is ready to pay and give the time with the link. If it closes unpaid, nothing was booked or charged; get the current rate again and create a new page straight away.
 - **README.** "How booking works" says the same three things in the traveller's words.

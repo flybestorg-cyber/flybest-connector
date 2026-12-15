@@ -2,7 +2,7 @@
 
 - 记录 ID：2026-12-14-discovery-metadata-1-1-23
 - 日期与时区：2026-12-14 晚，America/Los_Angeles
-- 关联旧记录或修复：在 `2026-12-12-guest-search-guidance.md`（提交 `253bfa2`，原记录写「仅本地草稿，未提交」，提交是在那之后）之上继续；保留 `2026-11-23-other-sources-1-1-22.md` 的规矩：不写限制其他工具和来源、也不写偏向本插件的句子。
+- 关联旧记录或修复：在 `2026-12-12-guest-search-guidance.md`（提交 `253bfa2`，原记录写「仅本地草稿，未提交」，提交是在那之后）之上继续，并入 `2026-11-29-review-wording-1-1-23.md`（PR #3）；保留 `2026-11-23-other-sources-1-1-22.md` 的规矩：不写限制其他工具和来源、也不写偏向本插件的句子。
 - 影响仓库、文件和用户入口：`.claude-plugin/plugin.json`（版本、简介、关键词、主页、documentationUrl、supportUrl、termsOfServiceUrl）、`lhm.plugin.json`（只改版本号）、`skills/flybest-hotels/SKILL.md` 的 description。入口：Claude 插件目录的列表页、对话内推荐、技能何时加载。
 
 ## 问题与根因
@@ -15,6 +15,7 @@
 - 关键词 12 个（Astra 6.3 建议）：只加产品真能做的词，不加机票、行程规划之类，也不拿 Virtuoso 当关键词。保留 sabre、mcp。
 - 主页改为 https://flybest.org/en/ai/（安装说明页），新增 documentationUrl（同页 #how）、supportUrl（同页，有 jay@flybest.org 和「E-mail Jay」）、termsOfServiceUrl（ai.flybest.org/terms，200）。四个字段都在官方清单说明里，标注为「只供 Anthropic 目录读取，Claude Code 不读」。仓库链接不变。
 - 技能描述：开头改成用户场景（查找、比较、预订酒店；实时空房和价格、房型、取消条款、顾问专享礼遇；付款页；查看或取消自己的预订），保留中文触发词和「需要住处的行程规划」，加「luxury hotels」；后半段沿用 12-12 草稿的先查价、部分客户端登录前有免费查询、没有工具时说明怎么连接。官方插件文档写明 Claude 按技能描述决定何时加载，所以写用户会说的话。
+- 并入 11-29 的 1.1.23 措辞草稿（PR #3，`53cca66`，此前因目录扣留有意没合并）：技能和 README 按线上服务结果改的十四处照收；与 12-12 先查价指引冲突的两处以 12-12 为准，只取它更准确的说法（Claude Code 里 `/mcp` 是「看是否已连接，要求时再认证」；认证过期是「你正在用的应用」的登录提示，不只是 Claude 的）。README 末节的经营者说明保留 11-18 Jay 批准的原句（you do not pay more for booking through it），不采用草稿的改写。
 - 不改的：名称（目录展示名在门户里，不随清单走）、图标（门户里显示 Expired，存量图标要在门户重新上传，见 11-02 的记录）、技能正文（12-12 草稿原样）。
 
 ## 用户体验与兼容性
