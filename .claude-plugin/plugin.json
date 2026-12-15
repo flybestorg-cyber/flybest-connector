@@ -1,24 +1,32 @@
 {
   "name": "flybest-hotels",
-  "version": "1.1.22",
-  "description": "Live hotel search and booking tools with Skills for comparing rates, rooms, advisor benefits and cancellation terms, and continuing through a secure payment page. Hotels only, free to use.",
+  "version": "1.1.23",
+  "description": "Search and book hotels for your trip. Compare live public and travel advisor rates at luxury hotels, with totals, cancellation terms and Advisor Exclusive Benefits such as breakfast for two or a hotel credit. Free to use.",
   "author": {
     "name": "FlyBest",
     "email": "jay@flybest.org",
     "url": "https://flybest.org"
   },
-  "homepage": "https://github.com/flybestorg-cyber/flybest-connector",
+  "homepage": "https://flybest.org/en/ai/",
+  "documentationUrl": "https://flybest.org/en/ai/#how",
+  "supportUrl": "https://flybest.org/en/ai/",
   "repository": "https://github.com/flybestorg-cyber/flybest-connector",
   "license": "CC-BY-4.0",
   "privacyPolicyUrl": "https://ai.flybest.org/privacy",
+  "termsOfServiceUrl": "https://ai.flybest.org/terms",
   "keywords": [
     "travel",
+    "hotel",
     "hotels",
     "hotel-booking",
+    "hotel-search",
+    "luxury-hotels",
+    "luxury-travel",
+    "travel-advisor",
+    "hotel-rates",
     "ai-travel-booking",
     "mcp",
-    "sabre",
-    "luxury-travel"
+    "sabre"
   ],
   "skills": "./skills",
   "mcpServers": {

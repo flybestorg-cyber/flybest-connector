@@ -1,6 +1,6 @@
 ---
 name: flybest-hotels
-description: Search, compare and book hotels with the FlyBest plugin — live bookable rates and the partner benefits attached to them, secure payment pages and the traveller's own bookings. Use for any question about hotels, where to stay, hotel prices or availability, hotel details, booking or cancellation (酒店、住哪、订房、住宿推荐、房价), and for trip planning that needs a place to stay. When the FlyBest tools are available, try the lookup first. Some clients offer limited free searches before sign-in. If the tools are missing, explain how to connect FlyBest. Hotels only.
+description: Find, compare and book hotels for a trip with FlyBest — live availability and prices for the traveller's dates, room types, cancellation terms and Advisor Exclusive Benefits such as breakfast for two, a hotel credit and upgrades subject to availability, secure payment pages, and viewing or cancelling the traveller's FlyBest bookings. Use for any question about hotels, where to stay, hotel prices or availability, luxury hotels, booking or cancellation (酒店、住哪、订房、住宿推荐、房价), and for trip planning that needs a place to stay. When the FlyBest tools are available, try the lookup first. Some clients offer limited free searches before sign-in. If the tools are missing, explain how to connect FlyBest. Hotels only.
 ---
 
 # FlyBest hotels — search, compare and book
